@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: v2ray-config-collector
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    disk:
+      name: collector-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_PATH
+        value: /data/collector.db
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: TELEGRAM_SESSION
+        sync: false
+      - key: API_KEY
+        generateValue: true
+      - key: SCAN_INTERVAL_MINUTES
+        value: "60"
+      - key: MESSAGE_LIMIT
+        value: "500"
