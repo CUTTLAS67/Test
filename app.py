@@ -17,7 +17,7 @@ DB_PATH = os.getenv("DATABASE_PATH", "./data/collector.db")
 INTERVAL = max(5, int(os.getenv("SCAN_INTERVAL_MINUTES", "60")))
 MESSAGE_LIMIT = max(50, min(5000, int(os.getenv("MESSAGE_LIMIT", "500"))))
 PROTOCOLS = ("vmess", "vless", "trojan", "ss", "ssr")
-URI_RE = re.compile(r"(?i)\\b(vmess|vless|trojan|ss|ssr)://[^\\s<>\\"']+")
+URI_RE = re.compile(r"(?i)\b(vmess|vless|trojan|ss|ssr)://[^\s<>\"']+")
 client = None
 scan_lock = asyncio.Lock()
 last_scan = None
@@ -94,7 +94,6 @@ async def scan_all():
                     async for msg in client.iter_messages(entity, limit=MESSAGE_LIMIT):
                         checked += 1
                         body = msg.message or ""
-                        for match in URI_RE.findall(body):
                             pass
                         for raw in URI_RE.finditer(body):
                             uri = clean_uri(raw.group(0))
